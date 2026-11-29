@@ -69,10 +69,12 @@ playBtn.addEventListener("click", () => {
         player.play();
         playBtn.innerHTML = "⏸";
         playing = true;
+        startSpectrum();
     } else {
         player.pause();
         playBtn.innerHTML = "▶";
         playing = false;
+        stopSpectrum();
     }
     updateOnAirStatus();
 });
@@ -80,6 +82,16 @@ playBtn.addEventListener("click", () => {
 // Pradžioje – raudona
 updateOnAirStatus();
 
+
+// Autoplay spektras
+setTimeout(() => {
+    if (!player.paused) {
+        playing = true;
+        playBtn.innerHTML = "⏸";
+        updateOnAirStatus();
+        startSpectrum();
+    }
+}, 1500);
 
 // ============================================
 // Dabartinė daina + balsavimo kontrolė
