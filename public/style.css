@@ -276,12 +276,17 @@ opacity:.3;
     align-items:flex-end;
 }
 
-#bars{
+#bars {
     height: 50px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
     gap: 2px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 0 10px;
+    box-sizing: border-box;
 }
 
 
