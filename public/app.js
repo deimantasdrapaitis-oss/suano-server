@@ -4,21 +4,59 @@
 // ============================================
 // Spectrum analyzer animacija
 // ============================================
+// Spektro analizatorius (tikras garsas)
 const barsContainer = document.getElementById("bars");
+const barCount = 40;
+const bars = [];
 
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < barCount; i++) {
     const bar = document.createElement("div");
     bar.className = "bar";
-    bar.style.height = "50px";
     barsContainer.appendChild(bar);
+    bars.push(bar);
 }
 
-setInterval(() => {
-    document.querySelectorAll(".bar").forEach((bar) => {
-        const height = 4 + Math.random() * 42;
-        bar.style.height = height + "px";
-    });
-}, 100);
+let audioContext, analyser, dataArray, source;
+
+function startSpectrum() {
+    if (audioContext) return;
+
+    const player = document.getElementById("radioPlayer");
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 128;
+    dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+    source = audioContext.createMediaElementSource(player);
+    source.connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    animateSpectrum();
+}
+
+function animateSpectrum() {
+    if (!analyser) return;
+    requestAnimationFrame(animateSpectrum);
+
+    analyser.getByteFrequencyData(dataArray);
+
+    for (let i = 0; i < bars.length; i++) {
+        const value = dataArray[i] || 0;
+        const height = Math.max(4, (value / 255) * 70);
+        bars[i].style.height = height + "px";
+    }
+}
+
+// Paleidžiame spektrą, kai prasideda grojimas
+document.getElementById("playBtn").addEventListener("click", () => {
+    setTimeout(startSpectrum, 300);
+});
+
+// Jei autoplay – irgi paleidžiame
+setTimeout(() => {
+    const player = document.getElementById("radioPlayer");
+    if (!player.paused) startSpectrum();
+}, 2000);
 
 
 // ============================================
