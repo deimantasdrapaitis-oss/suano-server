@@ -18,19 +18,34 @@ for (let i = 0; i < 60; i++) {
     
     // <-- šito trūko
 
+let spectrumPhase = 0; // 0 = banga dešinėn, 1 = kairėn, 2 = normali
+
+
 function animateFakeSpectrum() {
     if (!spectrumRunning) return;
 
     const time = Date.now() / 1000;
 
     bars.forEach((bar, i) => {
-        const speed = 3.2 + (i % 5) * 0.7;
-        const offset = i * 0.35;
-        const burst = Math.pow(Math.abs(Math.sin(time * speed + offset)), 2.0);
+        let height;
 
-        const random = 0.6 + Math.sin(time * 6.5 + i * 1.7) * 0.4;
+        if (spectrumPhase === 0) {
+            // Banga iš dešinės į kairę
+            const pos = (bars.length - i) / bars.length;
+            height = 5 + Math.sin(time * 4 + pos * 8) * 30 + 20;
+        } else if (spectrumPhase === 1) {
+            // Banga iš kairės į dešinę
+            const pos = i / bars.length;
+            height = 5 + Math.sin(time * 4 + pos * 8) * 30 + 20;
+        } else {
+            // Normali animacija
+            const speed = 3.2 + (i % 5) * 0.7;
+            const offset = i * 0.35;
+            const burst = Math.pow(Math.abs(Math.sin(time * speed + offset)), 2.0);
+            const random = 0.6 + Math.sin(time * 6.5 + i * 1.7) * 0.4;
+            height = 5 + burst * random * 65;
+        }
 
-        const height = 5 + burst * random * 65;
         bar.style.height = Math.max(4, height) + "px";
     });
 
@@ -40,8 +55,16 @@ function animateFakeSpectrum() {
 function startSpectrum() {
     if (spectrumRunning) return;
     spectrumRunning = true;
+    spectrumPhase = 0;
+
+    // Po 2 sek. – banga kita kryptimi
+    setTimeout(() => { spectrumPhase = 1; }, 2000);
+    // Po 4 sek. – normali animacija
+    setTimeout(() => { spectrumPhase = 2; }, 4000);
+
     animateFakeSpectrum();
 }
+
 
 function stopSpectrum() {
     spectrumRunning = false;
