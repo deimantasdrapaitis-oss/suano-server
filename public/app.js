@@ -9,12 +9,14 @@ const barsContainer = document.getElementById("bars");
 const bars = [];
 let spectrumRunning = false;
 
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 90; i++) {
     const bar = document.createElement("div");
     bar.className = "bar";
     barsContainer.appendChild(bar);
-    bars.push(bar);   // <-- šito trūko
+    bars.push(bar);
 }
+    
+    // <-- šito trūko
 
 function animateFakeSpectrum() {
     if (!spectrumRunning) return;
