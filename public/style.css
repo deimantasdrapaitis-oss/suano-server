@@ -319,10 +319,12 @@ opacity:.3;
 }
 
 .controls a button {
+    width: auto;
+    min-width: 110px;
+    padding: 0 14px;
+    font-size: 14px;
     font-family: Consolas, monospace;
-    font-size: 13px;
-    letter-spacing: 0.5px;
-    font-weight: normal;
+    letter-spacing: 0.3px;
 }
 
 .votes{
