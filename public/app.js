@@ -10,11 +10,10 @@ const barCount = 40;
 const bars = [];
 let spectrumRunning = false;
 
-for (let i = 0; i < barCount; i++) {
+for (let i = 0; i < 60; i++) {   // buvo 40 arba mažiau
     const bar = document.createElement("div");
     bar.className = "bar";
     barsContainer.appendChild(bar);
-    bars.push(bar);
 }
 
 function animateFakeSpectrum() {
