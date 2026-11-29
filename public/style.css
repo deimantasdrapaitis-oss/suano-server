@@ -430,4 +430,38 @@ opacity:.3;
 /* Planšetėje – pilnas plotis */
 
 
+.listen-panel {
+    margin-top: 25px;
+    border: 1px dashed #00e5ff;
+    padding: 18px;
+    border-radius: 15px;
+}
+
+.listen-panel h3 {
+    text-align: center;
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.platforms a {
+    background: #101a34;
+    border: 1px solid rgba(0,229,255,.4);
+    color: #00e5ff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.platforms a:hover {
+    box-shadow: 0 0 10px #00e5ff;
+}
+
 
