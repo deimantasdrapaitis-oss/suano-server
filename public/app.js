@@ -21,11 +21,17 @@ function animateFakeSpectrum() {
     if (!spectrumRunning) return;
 
     const time = Date.now() / 1000;
-    const beat = Math.pow(Math.abs(Math.sin(time * 2.2)), 3); // impulsas
 
     bars.forEach((bar, i) => {
-        const variation = 0.6 + Math.sin(i * 0.7 + time * 1.5) * 0.4;
-        const height = 6 + beat * variation * 60;
+        // Skirtingi ritmai kiekvienai juostai
+        const speed = 1.2 + (i % 5) * 0.4;
+        const offset = i * 0.35;
+        const burst = Math.pow(Math.abs(Math.sin(time * speed + offset)), 2.5);
+
+        // Papildomas atsitiktinis pliūpsnis
+        const random = 0.7 + Math.sin(time * 3.5 + i * 1.7) * 0.3;
+
+        const height = 5 + burst * random * 65;
         bar.style.height = Math.max(4, height) + "px";
     });
 
