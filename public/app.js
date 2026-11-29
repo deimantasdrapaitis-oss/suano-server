@@ -6,14 +6,14 @@
 // Spektro analizatorius (tikras garsas)
 // Spektro analizatorius (animacija)
 const barsContainer = document.getElementById("bars");
-const barCount = 40;
 const bars = [];
 let spectrumRunning = false;
 
-for (let i = 0; i < 60; i++) {   // buvo 40 arba mažiau
+for (let i = 0; i < 60; i++) {
     const bar = document.createElement("div");
     bar.className = "bar";
     barsContainer.appendChild(bar);
+    bars.push(bar);   // <-- šito trūko
 }
 
 function animateFakeSpectrum() {
