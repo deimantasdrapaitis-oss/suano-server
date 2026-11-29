@@ -55,11 +55,12 @@ body{
     justify-content: center;
     gap: 2px;
     width: 100%;
-    max-width: 380px;
+    max-width: 100%;
     margin: 10px auto;
-    padding: 0 5px;
+    padding: 0;
     box-sizing: border-box;
 }
+
 
 .bar {
     width: 3px;
