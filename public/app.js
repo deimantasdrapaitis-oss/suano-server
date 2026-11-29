@@ -23,13 +23,11 @@ function animateFakeSpectrum() {
     const time = Date.now() / 1000;
 
     bars.forEach((bar, i) => {
-        // Skirtingi ritmai kiekvienai juostai
-        const speed = 1.2 + (i % 5) * 0.4;
+        const speed = 1.8 + (i % 5) * 0.5;
         const offset = i * 0.35;
-        const burst = Math.pow(Math.abs(Math.sin(time * speed + offset)), 2.5);
+        const burst = Math.pow(Math.abs(Math.sin(time * speed + offset)), 2.2);
 
-        // Papildomas atsitiktinis pliūpsnis
-        const random = 0.7 + Math.sin(time * 3.5 + i * 1.7) * 0.3;
+        const random = 0.65 + Math.sin(time * 4.2 + i * 1.7) * 0.35;
 
         const height = 5 + burst * random * 65;
         bar.style.height = Math.max(4, height) + "px";
