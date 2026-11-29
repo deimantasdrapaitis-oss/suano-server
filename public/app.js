@@ -145,6 +145,14 @@ function updateNowPlaying() {
                     songTitleEl.textContent = fullTitle;
                 }
 
+                    // Viršelis
+                    const coverImg = document.querySelector(".cover-box img");
+                    if (data.cover && coverImg) {
+                        coverImg.src = data.cover;
+                    } else if (coverImg) {
+                        coverImg.src = "assets/suano-logo.png";
+                    }
+
                 // Atblokuojame mygtukus, jei dar nebalsavome už šitą dainą
                 if (lastVotedSong !== newSongKey) {
                     enableVoteButtons();
@@ -376,5 +384,3 @@ function updateBarColors() {
 setInterval(updateBarColors, 100);
 
 }
-
-
