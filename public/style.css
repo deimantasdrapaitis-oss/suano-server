@@ -470,4 +470,8 @@ opacity:.3;
     box-shadow: 0 0 10px #00e5ff;
 }
 
-
+.controls button,
+.votes button {
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
