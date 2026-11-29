@@ -318,6 +318,12 @@ opacity:.3;
     color:#888;
 }
 
+.controls a button {
+    width: auto;
+    padding: 0 16px;
+    font-size: 14px;
+}
+
 .votes{
     display:flex;
     gap:10px;
