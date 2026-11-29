@@ -198,10 +198,10 @@ async function loadTop() {
         const ol = document.querySelector(".top-panel ol");
         if (!ol) return;
 
-        ol.innerHTML = data.slice(0, 10).map(item => `
+               ol.innerHTML = data.slice(0, 10).map(item => `
             <li>
-                ${item.artist} - ${item.title}
-                <span>${item.score} 👍</span>
+                <span class="song-title">${item.artist} - ${item.title}</span>
+                <span class="score">${item.score} 👍</span>
             </li>
         `).join("");
     } catch (err) {
