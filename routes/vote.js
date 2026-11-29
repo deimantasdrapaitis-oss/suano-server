@@ -1,7 +1,3 @@
-// Laikinas balsų išvalymas
-const { Pool } = require('pg');
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
-pool.query('DELETE FROM votes').then(() => console.log('Balsai išvalyti'));
 
 
 
