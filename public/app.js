@@ -19,8 +19,10 @@ for (let i = 0; i < barCount; i++) {
 
 function animateFakeSpectrum() {
     bars.forEach((bar, i) => {
-        const time = Date.now() / 1000;
-        const height = 10 + Math.sin(time * 2 + i * 0.3) * 25 + Math.sin(time * 1.5 + i * 0.7) * 15;
+        const time = Date.now() / 300; // greičiau
+        const pulse = Math.abs(Math.sin(time * 1.8 + i * 0.25));
+        const wave = Math.sin(time * 0.7 + i * 0.4) * 0.4 + 0.6;
+        const height = 8 + pulse * wave * 55;
         bar.style.height = Math.max(4, height) + "px";
     });
     requestAnimationFrame(animateFakeSpectrum);
