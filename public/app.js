@@ -9,7 +9,7 @@ const barsContainer = document.getElementById("bars");
 const bars = [];
 let spectrumRunning = false;
 
-for (let i = 0; i < 60; i++) {
+for (let i = 0; i < 80; i++) {
     const bar = document.createElement("div");
     bar.className = "bar";
     barsContainer.appendChild(bar);
