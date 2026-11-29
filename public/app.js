@@ -8,6 +8,7 @@
 const barsContainer = document.getElementById("bars");
 const barCount = 40;
 const bars = [];
+let spectrumRunning = false;
 
 for (let i = 0; i < barCount; i++) {
     const bar = document.createElement("div");
@@ -17,8 +18,10 @@ for (let i = 0; i < barCount; i++) {
 }
 
 function animateFakeSpectrum() {
+    if (!spectrumRunning) return;
+
     bars.forEach((bar, i) => {
-        const time = Date.now() / 300; // greičiau
+        const time = Date.now() / 300;
         const pulse = Math.abs(Math.sin(time * 1.8 + i * 0.25));
         const wave = Math.sin(time * 0.7 + i * 0.4) * 0.4 + 0.6;
         const height = 8 + pulse * wave * 55;
@@ -27,18 +30,18 @@ function animateFakeSpectrum() {
     requestAnimationFrame(animateFakeSpectrum);
 }
 
-animateFakeSpectrum();
+function startSpectrum() {
+    if (spectrumRunning) return;
+    spectrumRunning = true;
+    animateFakeSpectrum();
+}
+
+function stopSpectrum() {
+    spectrumRunning = false;
+    bars.forEach(bar => bar.style.height = "4px");
+}
 
 // Paleidžiame spektrą, kai prasideda grojimas
-document.getElementById("playBtn").addEventListener("click", () => {
-    setTimeout(startSpectrum, 300);
-});
-
-// Jei autoplay – irgi paleidžiame
-setTimeout(() => {
-    const player = document.getElementById("radioPlayer");
-    if (!player.paused) startSpectrum();
-}, 2000);
 
 
 // ============================================
