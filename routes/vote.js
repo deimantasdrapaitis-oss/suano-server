@@ -40,11 +40,11 @@ router.get("/top", async (req, res) => {
 module.exports = router;
 
 // Laikinas balsų išvalymas
-router.get("/clear", async (req, res) => {
-    try {
-        await pool.query("DELETE FROM votes");
-        res.send("Balsai išvalyti");
-    } catch (err) {
-        res.status(500).send(err.message);
-    }
-});
+//router.get("/clear", async (req, res) => {
+//    try {
+//        await pool.query("DELETE FROM votes");
+//        res.send("Balsai išvalyti");
+//    } catch (err) {
+//        res.status(500).send(err.message);
+//    }
+//   });
