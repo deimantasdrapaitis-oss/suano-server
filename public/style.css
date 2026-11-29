@@ -49,23 +49,36 @@ body{
 
 
 #bars {
-    height: 50px;
+    height: 70px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
+    margin: 10px 0;
+    position: relative;
 }
 
-
 .bar {
-    width: 2px !important;
-    flex: none !important;
+    width: 3px;
+    flex: none;
     min-height: 4px;
-    background: linear-gradient(to top, #ff66cc, #00e5ff);
-    box-shadow: 0 0 3px #00e5ff;
-    border-radius: 1px;
-    margin: 0 2px;
-    transition: height 0.1s ease;
+    background: linear-gradient(to top, #00ffcc, #00e5ff, #a855f7, #ff66cc);
+    border-radius: 2px 2px 0 0;
+    position: relative;
+    transition: height 0.05s ease-out;
+}
+
+.bar::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #fff;
 }
 
 .onair.playing {
