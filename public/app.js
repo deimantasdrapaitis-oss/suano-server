@@ -289,11 +289,11 @@ socket.on("listeners", (count) => {
 });
 
 socket.on("stats", (data) => {
-    const totalEl = document.getElementById("totalVisits");
     const todayEl = document.getElementById("todayVisits");
+    const uniqueEl = document.getElementById("uniqueVisits");
     
-    if (totalEl) totalEl.textContent = data.total;
     if (todayEl) todayEl.textContent = data.today;
+    if (uniqueEl) uniqueEl.textContent = data.unique;
 });
 
 socket.on("refresh", loadTop);
