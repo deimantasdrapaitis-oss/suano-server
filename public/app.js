@@ -20,13 +20,15 @@ for (let i = 0; i < barCount; i++) {
 function animateFakeSpectrum() {
     if (!spectrumRunning) return;
 
+    const time = Date.now() / 1000;
+    const beat = Math.pow(Math.abs(Math.sin(time * 2.2)), 3); // impulsas
+
     bars.forEach((bar, i) => {
-        const time = Date.now() / 300;
-        const pulse = Math.abs(Math.sin(time * 1.8 + i * 0.25));
-        const wave = Math.sin(time * 0.7 + i * 0.4) * 0.4 + 0.6;
-        const height = 8 + pulse * wave * 55;
+        const variation = 0.6 + Math.sin(i * 0.7 + time * 1.5) * 0.4;
+        const height = 6 + beat * variation * 60;
         bar.style.height = Math.max(4, height) + "px";
     });
+
     requestAnimationFrame(animateFakeSpectrum);
 }
 
