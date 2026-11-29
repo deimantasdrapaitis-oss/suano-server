@@ -436,11 +436,5 @@ opacity:.3;
     box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-    .player-container {
-        max-width: 600px;
-        margin: 40px auto;
-    }
-}
 
 
