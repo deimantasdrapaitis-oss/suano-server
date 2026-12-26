@@ -133,6 +133,33 @@ let currentSong = {
 
 let lastVotedSong = null;   // Atsimename, už kurią dainą jau balsavome
 
+const INTERNAL_SHOW_NAMES = new Set([
+    "vakarinis seansas",
+    "rytinė tyla",
+    "horizontas",
+    "dienos horizontas",
+    "klausomi",
+    "suano fonas",
+    "naktinis",
+    "nauji kuriniai",
+    "deimantas drapaitis",
+    "deimantas_drapaitis"
+]);
+
+function normalizeArtist(artist) {
+    const clean = String(artist || "").trim();
+    if (!clean || INTERNAL_SHOW_NAMES.has(clean.toLowerCase())) {
+        return "Suano FM";
+    }
+    return clean;
+}
+
+function displaySong(artist, title) {
+    const cleanTitle = String(title || "").trim();
+    const cleanArtist = normalizeArtist(artist);
+    return cleanTitle ? `${cleanArtist} - ${cleanTitle}` : cleanArtist;
+}
+
 
 // ============================================
 // Zeno metadata – realiu laiku atnaujina dainą
@@ -152,7 +179,7 @@ function updateNowPlaying() {
 
             if (fullTitle.includes(" - ")) {
                 const parts = fullTitle.split(" - ");
-                artist = parts[0].trim();
+                artist = normalizeArtist(parts[0]);
                 title = parts.slice(1).join(" - ").trim();
             }
 
@@ -165,7 +192,7 @@ function updateNowPlaying() {
 
                 const songTitleEl = document.getElementById("songTitle");
                 if (songTitleEl) {
-                    songTitleEl.textContent = fullTitle;
+                    songTitleEl.textContent = displaySong(artist, title);
                 }
 
                     // Viršelis
@@ -273,7 +300,7 @@ async function loadTop() {
 
                ol.innerHTML = data.slice(0, 10).map(item => `
             <li>
-                <span class="song-title">${item.artist} - ${item.title}</span>
+                <span class="song-title">${displaySong(item.artist, item.title)}</span>
                 <span class="score">${item.score} 👍</span>
             </li>
         `).join("");
