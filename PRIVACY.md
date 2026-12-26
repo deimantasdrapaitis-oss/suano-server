@@ -26,4 +26,4 @@ Duomenys saugomi serveryje (Render + PostgreSQL).
 ## Kontaktai
 
 Deimantas Drapaitis  
-Jei turite klausimų: deimantas_2000@yahoo.com
+Jei turite klausimų: deimantas.drapaitis@gmail.com
