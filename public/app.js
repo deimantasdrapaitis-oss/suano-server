@@ -312,6 +312,28 @@ async function loadTop() {
 // Užkrauname iš karto
 loadTop();
 
+async function loadWeeklyStats() {
+    try {
+        const res = await fetch("stats.json", { cache: "no-store" });
+        const data = await res.json();
+        const textEl = document.getElementById("weeklyStatsText");
+        const updatedEl = document.getElementById("weeklyStatsUpdated");
+        if (!textEl || !updatedEl) return;
+
+        if (data.sessions && data.averageMinutes) {
+            textEl.textContent = `Per paskutines 7 dienas: ${data.sessions} sesijų, vidutiniškai klausėsi ${data.averageMinutes} min.`;
+            updatedEl.textContent = `Atnaujinta: ${data.updated}. Kitas atnaujinimas: ${data.nextUpdate} 18:00.`;
+        } else {
+            textEl.textContent = "Klausomumo duomenys atnaujinami šeštadieniais 18:00.";
+            updatedEl.textContent = data.nextUpdate ? `Kitas atnaujinimas: ${data.nextUpdate} 18:00.` : "";
+        }
+    } catch (err) {
+        console.error("Savaitės statistikos klaida:", err);
+    }
+}
+
+loadWeeklyStats();
+
 
 
 // ============================================
@@ -339,20 +361,8 @@ const socket = io("https://suano-server.onrender.com", {
         console.log("Prisijungta prie serverio");
     });
 
-socket.on("listeners", (count) => {
-    const el = document.getElementById("listenerCount");
-    if (el) {
-        el.textContent = count + " " + getListenerWord(count);
-    }
-});
-
-socket.on("stats", (data) => {
-    const todayEl = document.getElementById("todayVisits");
-    const uniqueEl = document.getElementById("uniqueVisits");
-    
-    if (todayEl) todayEl.textContent = data.today;
-    if (uniqueEl) uniqueEl.textContent = data.unique;
-});
+// Gyvas svetainės klausytojų skaičius viešai nerodomas:
+// jis neatspindi visų radijo klausytojų per Zeno, TuneIn ir kitas programėles.
 
 socket.on("refresh", loadTop);
 
