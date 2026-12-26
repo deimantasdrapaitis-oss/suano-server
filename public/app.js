@@ -53,6 +53,7 @@ function animateFakeSpectrum() {
 }
 
 function startSpectrum() {
+    document.getElementById("orbitStage")?.classList.add("playing");
     if (spectrumRunning) return;
     spectrumRunning = true;
     spectrumPhase = 0;
@@ -67,6 +68,7 @@ function startSpectrum() {
 
 
 function stopSpectrum() {
+    document.getElementById("orbitStage")?.classList.remove("playing");
     spectrumRunning = false;
     bars.forEach(bar => bar.style.height = "4px");
 }
