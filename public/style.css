@@ -484,3 +484,6 @@ opacity:.3;
 .orbit-stage.playing .orbit-ring-dashed{animation-duration:5s}
 @keyframes orbitFlip{0%{transform:rotateX(68deg) rotateZ(0deg)}50%{transform:rotateX(18deg) rotateY(42deg) rotateZ(180deg)}100%{transform:rotateX(68deg) rotateZ(360deg)}}
 @keyframes orbitFlipReverse{0%{transform:rotateX(24deg) rotateY(-38deg) rotateZ(360deg)}50%{transform:rotateX(72deg) rotateZ(180deg)}100%{transform:rotateX(24deg) rotateY(-38deg) rotateZ(0deg)}}
+#bars{display:none}
+.orbit-stars{position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#7dd3fc 1px,transparent 1.6px),radial-gradient(circle,#c4b5fd 1.2px,transparent 1.8px);background-size:83px 61px,127px 89px,167px 113px;background-position:8px 12px,34px 44px,71px 20px;opacity:.75;animation:starsTwinkle 2.8s ease-in-out infinite alternate}
+@keyframes starsTwinkle{from{opacity:.38}to{opacity:.9}}
