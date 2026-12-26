@@ -320,8 +320,8 @@ async function loadWeeklyStats() {
         const updatedEl = document.getElementById("weeklyStatsUpdated");
         if (!textEl || !updatedEl) return;
 
-        if (data.sessions && data.averageMinutes) {
-            textEl.textContent = `Per paskutines 7 dienas: ${data.sessions} sesijų, vidutiniškai klausėsi ${data.averageMinutes} min.`;
+        if (data.sessions) {
+            textEl.textContent = `Per paskutines 7 dienas: ${data.sessions} sesijų.`;
             updatedEl.textContent = `Atnaujinta: ${data.updated}. Kitas atnaujinimas: ${data.nextUpdate} 18:00.`;
         } else {
             textEl.textContent = "Klausomumo duomenys atnaujinami šeštadieniais 18:00.";
